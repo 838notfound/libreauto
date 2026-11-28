@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LibreAuto — Open World Driving</title>
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+
+    <div id="hud" aria-live="off">
+      <!-- Top-left status pill -->
+      <div class="hud-top-left">
+        <div class="brand-card">
+          <div class="brand-title">
+            <span class="brand-dot"></span>
+            <span>LIBREAUTO</span>
+          </div>
+          <div class="brand-meta">
+            <span id="hud-zone">MIDTOWN COMMERCIAL</span>
+            <span class="meta-sep">•</span>
+            <span id="hud-time">10:05 DAY</span>
+            <span class="meta-sep">•</span>
+            <span id="hud-cam-mode">CHASE</span>
+            <span class="meta-sep">•</span>
+            <span id="hud-fps">60 FPS</span>
+          </div>
+        </div>
+        <button id="btn-toggle-audio" class="hint-chip" type="button" title="Mute / Unmute Audio (M)">
+          <span id="hud-audio-label">Audio</span>
+          <kbd>M</kbd>
+        </button>
+        <button id="btn-toggle-controls" class="hint-chip" type="button" title="Toggle Controls (H)">
+          <span>Controls</span>
+          <kbd>H</kbd>
+        </button>
+      </div>
+
+      <!-- Top-right collapsible controls panel -->
+      <aside id="controls-panel" class="controls-panel">
+        <div class="panel-header">
+          <span>CONTROLS</span>
+          <kbd>H</kbd>
+        </div>
+        <ul class="controls-list">
+          <li><span>Drive / Walk</span><span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></span></li>
+          <li><span>Drift / Jump (On Foot)</span><span><kbd>Space</kbd></span></li>
+          <li><span>Nitro Boost / Sprint</span><span><kbd>Shift</kbd></span></li>
+          <li><span>Switch Vehicle</span><span><kbd>1</kbd>–<kbd>6</kbd></span></li>
+          <li><span>Exit / Enter Vehicle</span><span><kbd>F</kbd></span></li>
+          <li><span>Camera Mode</span><span><kbd>C</kbd></span></li>
+          <li><span>Headlights / Horn</span><span><kbd>L</kbd> <kbd>G</kbd></span></li>
+          <li><span>Time of Day / Mute</span><span><kbd>T</kbd> <kbd>M</kbd></span></li>
+          <li><span>Reset Upright</span><span><kbd>R</kbd></span></li>
+          <li><span>Orbit / Zoom Camera</span><span><kbd>Drag</kbd> <kbd>Scroll</kbd></span></li>
+        </ul>
+      </aside>
+
+      <!-- Bottom-left 2D top-down city minimap -->
+      <div class="minimap-shell">
+        <canvas id="minimap-canvas"></canvas>
+      </div>
+
+      <!-- Bottom-center interaction prompt & 1-6 car switcher -->
+      <div class="bottom-center-dock">
+        <div id="interact-prompt" class="interact-prompt hidden"></div>
+        <nav id="car-switcher" class="car-switcher" aria-label="Vehicle Switcher"></nav>
+      </div>
+
+      <!-- Bottom-right telemetry cluster -->
+      <section class="telemetry-cluster">
+        <div class="car-header">
+          <div id="hud-car-name" class="car-name">Vortex GT-R</div>
+          <div id="hud-car-tag" class="car-tag">SUPERCAR · AWD</div>
+        </div>
+
+        <div class="speed-gear-row">
+          <div class="speed-readout">
+            <span id="hud-speed" class="speed-value">0</span>
+            <span class="speed-unit">KM/H</span>
+          </div>
+          <div class="gear-box">
+            <span class="gear-label">GEAR</span>
+            <span id="hud-gear" class="gear-value">N</span>
+          </div>
+        </div>
+
+        <div class="gauge-group">
+          <div class="gauge-label-row">
+            <span>RPM</span>
+            <span id="hud-rpm-text">950</span>
+          </div>
+          <div class="gauge-track">
+            <div id="hud-rpm-fill" class="gauge-fill rpm-fill"></div>
+          </div>
+        </div>
+
+        <div class="gauge-group">
+          <div class="gauge-label-row">
+            <span>NITRO</span>
+            <span id="hud-nitro-text">100%</span>
+          </div>
+          <div class="gauge-track">
+            <div id="hud-nitro-fill" class="gauge-fill nitro-fill"></div>
+          </div>
+        </div>
+
+        <div class="status-pills">
+          <span id="pill-lights" class="status-pill">LIGHTS</span>
+          <span id="pill-drift" class="status-pill">DRIFT</span>
+          <span id="pill-boost" class="status-pill">BOOST</span>
+          <span id="pill-horn" class="status-pill">HORN</span>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
